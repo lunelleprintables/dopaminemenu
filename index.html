@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NFVBKQVX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KVB79JB6');</script>
+  <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Dopamine Menu Toolkit | Printable ADHD & Neurodivergent Starter Kit by Lunelle</title>
@@ -506,7 +507,10 @@ footer a:hover{text-decoration:underline}
   background:#fff;border-top:1px solid rgba(76,53,80,.12);
   padding:.85rem 1.25rem;box-shadow:0 -6px 20px rgba(76,53,80,.08);
   align-items:center;justify-content:space-between;
+  transform:translateY(110%);opacity:0;pointer-events:none;
+  transition:transform .25s ease,opacity .25s ease;
 }
+.mobile-sticky-bar.visible{transform:translateY(0);opacity:1;pointer-events:auto}
 .mobile-sticky-bar .ms-price{font-family:var(--sans);font-weight:700;font-size:1.35rem;color:var(--ink)}
 .mobile-sticky-bar .ms-sub{font-size:.78rem;color:var(--ink-sub)}
 
@@ -541,6 +545,10 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVB79JB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- STICKY TOP HEADER -->
 <header class="top">
@@ -1262,7 +1270,36 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetPane) targetPane.classList.add('active');
     });
   });
+
+  const stickyBar = document.querySelector('.mobile-sticky-bar');
+  const heroSection = document.querySelector('.hero');
+  if (stickyBar && heroSection && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const e = entries[0];
+      const passedHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      stickyBar.classList.toggle('visible', passedHero);
+    }, { threshold: 0.05 }).observe(heroSection);
+  }
 });
+</script>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var platform=/gumroad\.com/i.test(href)?'gumroad':(/lava\.top/i.test(href)?'lava_top':'');
+    if(!platform)return;
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({
+      event:'cta_click',
+      cta_platform:platform,
+      cta_url:href,
+      cta_text:(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,80),
+      cta_page:location.pathname
+    });
+  });
+})();
 </script>
 
 </body>
